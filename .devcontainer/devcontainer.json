@@ -1,0 +1,39 @@
+{
+  "name": "astro-turf-node",
+
+  // Reuse container instead of recreating random 'vsc-...' names
+  "shutdownAction": "none",
+
+  // Do NOT patch UID inside container (Podman breaks if remapped)
+  "updateRemoteUserUID": false,
+
+  // Build config
+  "build": {
+    "dockerfile": "../container/node/Containerfile",
+    "context": ".."
+  },
+
+  // Podman runtime flags
+  "runArgs": [
+    "--userns=keep-id",           // Keeps file permissions correct
+    "--security-opt=label=disable" // SELinux fix for Fedora
+  ],
+
+  // The user created in Containerfile
+  "containerUser": "node",
+
+  // VS Code customizations
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "astro-build.astro-vscode",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "openai.chatgpt"
+      ]
+    }
+  },
+
+  // After container is ready
+  "postCreateCommand": "npm install"
+}

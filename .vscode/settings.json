@@ -1,0 +1,4 @@
+{
+    "debug.javascript.usePreview": true,
+    "debug.autoAttach": "disabled"
+}

@@ -1,0 +1,53 @@
+{
+  "name": "@astro-turf/turf-swatch",
+  "version": "0.0.1",
+  "description": "Project starter template.",
+  "author": "Stanislav Kim <stanislav.kim@gmail.com>",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/astro-but-better/turf-swatch.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "dev": "tsc -w",
+    "lint": "eslint ./src --ext .ts",
+    "test": "node --import ./.vscode/ts-node-loader.js --test --test-reporter=spec",
+    "prepublishOnly": "npm run lint && npm test && npm run build"
+  },
+  "volta": {
+    "node": "22.21.1",
+    "npm": "10.9.4"
+  },
+  "lint-staged": {
+    "*.{ts,js}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.0.0",
+    "prettier": "^3.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,42 @@
+ENV_FILES := $(wildcard .env .env.local)
+ENV_VARS := CONTAINER_ENGINE IMAGE_NAME IMAGE_TAG CONTAINER_NAME
+
+# If direnv (or the shell) already exported the vars, skip loading files; otherwise, include as a fallback.
+ifneq ($(ENV_FILES),)
+ifneq (,$(filter undefined,$(foreach v,$(ENV_VARS),$(origin $(v)))))
+include $(ENV_FILES)
+endif
+endif
+export $(ENV_VARS)
+
+CONTAINER_ENGINE ?= podman
+IMAGE_NAME ?= astro-turf-node
+IMAGE_TAG  ?= latest
+CONTAINER_NAME ?= astro-turf-dev
+
+.PHONY: build shell run clean logs
+
+build:
+	$(CONTAINER_ENGINE) build \
+	    --tag $(IMAGE_NAME):$(IMAGE_TAG) \
+	    -f container/node/Containerfile .
+
+shell:
+	$(CONTAINER_ENGINE) run --rm -it \
+	    --userns=keep-id \
+	    --security-opt label=disable \
+	    -v $(PWD):/app \
+	    $(IMAGE_NAME):$(IMAGE_TAG) bash
+
+run:
+	$(CONTAINER_ENGINE) run --rm -it \
+	    --userns=keep-id \
+	    --security-opt label=disable \
+	    -v $(PWD):/app \
+	    $(IMAGE_NAME):$(IMAGE_TAG) npm test
+
+logs:
+	$(CONTAINER_ENGINE) logs $(CONTAINER_NAME) || true
+
+clean:
+	$(CONTAINER_ENGINE) rmi $(IMAGE_NAME):$(IMAGE_TAG) || true
